@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luci Cosméticos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">Luci Cosméticos</h1>
+            <nav class="nav">
+                <button class="nav-toggle" aria-label="Abrir menu">☰</button>
+                <ul class="nav-list">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#cosmeticos">Cosméticos</a></li>
+                    <li><a href="#perfumaria">Perfumes</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="adminToggle" class="admin-btn">Admin</button>
+                <button id="cartToggle" class="cart-btn">Carrinho (<span id="cart-count">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero animate-on-scroll">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h2>Bem-vindo ao <span class="brand">Luci Cosméticos</span></h2>
+                    <p class="lead">Descubra cosméticos com qualidade, cuidado e um toque de beleza para o seu dia a dia. Encontre produtos especiais, tendências e atendimento acolhedor na Luci Cosméticos.</p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary" href="#produtos">Ver Produtos</a>
+                    </div>
+                </div>
+                <div class="hero-card" id="heroCarousel">
+                    <button class="carousel-btn prev" aria-label="Anterior">◀</button>
+                    <div class="carousel-view">
+                        <img src="https://via.placeholder.com/320x220.png?text=Bolo+Caseiro" alt="Bolo caseiro">
+                        <div class="hero-card-info">
+                            <strong class="card-title">Bolo Caseiro</strong>
+                            <span class="card-price">Feito com carinho — R$ 25,00</span>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next" aria-label="Próximo">▶</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="produtos" class="products container">
+            <h3>Nossos Produtos</h3>
+            <div class="category-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="cosmetico">Cosméticos</button>
+                <button class="filter-btn" data-filter="perfume">Perfumes</button>
+            </div>
+            <div id="productsGrid" class="grid"></div>
+        </section>
+
+        <section id="cosmeticos" class="products container">
+            <h3>Cosméticos</h3>
+            <div class="grid grid-cosmeticos"></div>
+        </section>
+
+        <section id="perfumaria" class="products container">
+            <h3>Perfumes</h3>
+            <div class="grid grid-perfumes"></div>
+        </section>
+
+        <section id="admin" class="admin container animate-on-scroll hidden">
+            <div class="admin-header">
+                <div>
+                    <span class="admin-label">Acesso restrito</span>
+                    <h3>Adicionar Produto</h3>
+                </div>
+                <div class="admin-status">Somente para responsável autorizado</div>
+            </div>
+            <p class="admin-description">Preencha os dados do novo produto e confirme com a senha de administrador para liberar a adição.</p>
+            <form id="adminForm" class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminPassword">Senha</label>
+                        <input id="adminPassword" name="password" type="password" placeholder="Senha de administrador" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminImage1">Imagem 1</label>
+                        <input id="adminImage1" name="image1" type="url" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminImage2">Imagem 2</label>
+                        <input id="adminImage2" name="image2" type="url" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminImage3">Imagem 3</label>
+                        <input id="adminImage3" name="image3" type="url" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminName">Nome do Produto</label>
+                        <input id="adminName" name="name" type="text" placeholder="Nome do produto">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPrice">Preço</label>
+                        <input id="adminPrice" name="price" type="text" placeholder="R$ 0,00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminDescription">Descrição</label>
+                    <textarea id="adminDescription" name="description" rows="3" placeholder="Descrição do produto"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminStock">Estoque</label>
+                        <input id="adminStock" name="stock" type="number" min="1" placeholder="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminCategory">Categoria</label>
+                        <select id="adminCategory" name="category">
+                            <option value="cosmetico">Cosmético</option>
+                            <option value="perfume">Perfume</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Adicionar Produto</button>
+                <div id="adminMessage" class="admin-message"></div>
+            </form>
+
+            <div class="admin-subsection">
+                <h4>Editar produto</h4>
+                <p class="admin-description">Selecione um produto já publicado para alterar nome, descrição, preço e imagem.</p>
+                <form id="editProductForm" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProductSelect">Produto</label>
+                            <select id="editProductSelect" name="productId" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editProductName">Nome do produto</label>
+                            <input id="editProductName" name="name" type="text" placeholder="Nome do produto" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProductPrice">Preço</label>
+                            <input id="editProductPrice" name="price" type="text" placeholder="R$ 0,00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editProductImage1">Imagem 1</label>
+                            <input id="editProductImage1" name="image1" type="url" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProductImage2">Imagem 2</label>
+                            <input id="editProductImage2" name="image2" type="url" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="editProductImage3">Imagem 3</label>
+                            <input id="editProductImage3" name="image3" type="url" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editProductDescription">Descrição</label>
+                        <textarea id="editProductDescription" name="description" rows="3" placeholder="Descrição do produto" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Salvar Alterações</button>
+                    <div id="editProductMessage" class="admin-message"></div>
+                </form>
+            </div>
+
+            <div class="admin-subsection">
+                <h4>Atualizar estoque</h4>
+                <p class="admin-description">Selecione um produto já publicado e defina o novo estoque.</p>
+                <form id="stockForm" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stockProductSelect">Produto</label>
+                            <select id="stockProductSelect" name="productId" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stockQuantity">Novo estoque</label>
+                            <input id="stockQuantity" name="stock" type="number" min="0" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Atualizar Estoque</button>
+                    <div id="stockMessage" class="admin-message"></div>
+                </form>
+            </div>
+
+            <div class="admin-subsection">
+                <h4>Remover produto</h4>
+                <p class="admin-description">Selecione um produto e remova-o do site. Esta ação só pode ser feita pelo administrador.</p>
+                <form id="removeProductForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="removeProductSelect">Produto</label>
+                        <select id="removeProductSelect" name="productId" required></select>
+                    </div>
+                    <button type="submit" class="btn">Remover Produto</button>
+                    <div id="removeProductMessage" class="admin-message"></div>
+                </form>
+            </div>
+
+            <div class="admin-subsection">
+                <h4>Editar nomes da loja</h4>
+                <p class="admin-description">Altere os nomes visíveis da loja e das páginas. Esta área só é acessível para o administrador.</p>
+                <form id="textEditForm" class="admin-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="storeNameInput">Nome da loja</label>
+                            <input id="storeNameInput" name="storeName" type="text" placeholder="Nome da loja">
+                        </div>
+                        <div class="form-group">
+                            <label for="homeTitleInput">Título da página inicial</label>
+                            <input id="homeTitleInput" name="homeTitle" type="text" placeholder="Título da página inicial">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productsLabelInput">Nome da aba Produtos</label>
+                            <input id="productsLabelInput" name="productsLabel" type="text" placeholder="Produtos">
+                        </div>
+                        <div class="form-group">
+                            <label for="cosmeticsLabelInput">Nome da aba Cosméticos</label>
+                            <input id="cosmeticsLabelInput" name="cosmeticsLabel" type="text" placeholder="Cosméticos">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="perfumesLabelInput">Nome da aba Perfumes</label>
+                            <input id="perfumesLabelInput" name="perfumesLabel" type="text" placeholder="Perfumes">
+                        </div>
+                        <div class="form-group">
+                            <label for="aboutLabelInput">Nome da aba Sobre</label>
+                            <input id="aboutLabelInput" name="aboutLabel" type="text" placeholder="Sobre">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Salvar Nomes</button>
+                    <div id="textEditMessage" class="admin-message"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Carrinho lateral -->
+        <aside id="cart" class="cart" aria-hidden="true">
+            <div class="cart-header">
+                <h4>Seu Carrinho</h4>
+                <button id="closeCart" aria-label="Fechar">✕</button>
+            </div>
+            <div class="cart-body">
+                <ul id="cartList" class="cart-list"></ul>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">Total: R$ <span id="cartTotal">0.00</span></div>
+                <button id="checkoutBtn" class="btn">Finalizar Pedido</button>
+            </div>
+        </aside>
+
+        <section id="historico" class="orders-history container">
+            <h3>Histórico de pedidos</h3>
+            <p class="admin-description">Os pedidos concluídos ficam salvos no navegador. O usuário comum vê apenas os próprios pedidos.</p>
+            <div class="history-panels">
+                <div class="history-panel">
+                    <h4>Seus pedidos</h4>
+                    <div id="userOrdersList" class="history-list"></div>
+                </div>
+                <div class="history-panel admin-history-panel hidden">
+                    <h4>Todos os pedidos</h4>
+                    <div id="adminOrdersList" class="history-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="about container">
+            <h3>Sobre Nós</h3>
+            <p>A Luci Cosméticos nasceu do cuidado com a beleza e com a autoestima. Atendemos com carinho, qualidade e produtos selecionados.</p>
+        </section>
+
+        <section id="contato" class="contact container">
+            <h3>Contato</h3>
+            <p>Encomendas e dúvidas: <a href="tel:+558481916592">84 8191-6592</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <span id="year"></span> Luci Cosméticos — Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
